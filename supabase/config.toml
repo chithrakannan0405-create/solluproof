@@ -1,0 +1,4 @@
+project_id = "solluproof"
+
+[functions.analyze-agreement]
+verify_jwt = true

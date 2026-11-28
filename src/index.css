@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-navy-950 text-slate-200 font-sans;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(47, 128, 255, 0.13), transparent),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(124, 58, 237, 0.1), transparent),
+      radial-gradient(ellipse 40% 40% at 50% 100%, rgba(31, 99, 224, 0.08), transparent);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-electric-500/40 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.045] backdrop-blur-xl border border-white/10 shadow-glass rounded-2xl;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:bg-white/[0.08] hover:border-white/20 hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-electric-600 to-violet-600
+      px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300
+      hover:shadow-glow hover:brightness-110 active:scale-[0.98]
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04]
+      px-5 py-2.5 text-sm font-medium text-slate-200 transition-all duration-300
+      hover:bg-white/10 hover:border-white/25 active:scale-[0.98]
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 outline-none transition-all duration-200
+      focus:border-electric-500/60 focus:bg-white/[0.07] focus:ring-2 focus:ring-electric-500/20;
+  }
+
+  .label-text {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-slate-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-electric-400 via-violet-400 to-electric-300 bg-clip-text text-transparent;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/15;
+  }
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  .print-hidden {
+    display: none !important;
+  }
+  .print-area {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: #1e293b !important;
+  }
+}
